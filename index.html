@@ -723,7 +723,10 @@ function runTask(task, btn){
         return window.Adsgram.init({ blockId: CONFIG.ADSGRAM_BLOCK_ID }).show().then(r => !!(r && r.done));
       }
     };
-    const order = (CONFIG.AD_ORDER || ["adsgram","monetag"]).filter(n => nets[n]);
+    let order = (CONFIG.AD_ORDER || ["adsgram","monetag"]).filter(n => nets[n]);
+    // rotate: each ad starts with the next network (Monetag → TADS → AdsGram → …); the others stay as fallback
+    let rr = 0; try { rr = (parseInt(localStorage.getItem("bb_ad_rr"), 10) || 0); localStorage.setItem("bb_ad_rr", String(rr + 1)); } catch(e){ rr = Math.floor(Math.random() * 3); }
+    if (order.length > 1){ const k = rr % order.length; order = order.slice(k).concat(order.slice(0, k)); }
     btn.disabled = true;
     (async () => {
       let shown = false, watched = false;
