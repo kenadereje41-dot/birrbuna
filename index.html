@@ -10,6 +10,7 @@
 <!-- AdsGram SDK (rewarded ads). Remove if you only use link tasks. -->
 <!-- AdsGram removed (block not active) -->
 <script src="https://libtl.com/sdk.js" data-zone="12261255" data-sdk="show_12261255"></script>
+<script src="https://api.adsun.io/sdk.js"></script>
 <!-- TADS removed (app type not allowed by TADS) -->
 <style>
   :root{
@@ -379,7 +380,8 @@ const CONFIG = {
   ADSGRAM_BLOCK_ID: "",
   MONETAG_ZONE_ID: "12261255",
   TADS_WIDGET_ID: 0,            // TADS fullscreen widget
-  AD_ORDER: ["monetag"], // tried in this order; the next one is the fallback
+  ADSUN_BLOCK_ID: "50368",          // Adsun Reward block (adsun.io)
+  AD_ORDER: ["monetag","adsun"], // tried in this order; the next one is the fallback
   INAPP_ADS: { frequency: 2, capping: 0.1, interval: 45, timeout: 10, everyPage: false }, // automatic Monetag In-App Interstitial (2 ads per 6 min, 45 s apart). Set null to turn off. // first network tried first; the other is the fallback
 
   // Every withdraw request is sent here (Make.com) and forwarded to the admin on Telegram.
@@ -720,6 +722,11 @@ function runTask(task, btn){
           return Promise.resolve(ctl.showAd());
         }).catch(e => fin(false, e || "tads-error"));
       }),
+      adsun: () => {
+        if (!window.Adsun || !window.Adsun.init || !CONFIG.ADSUN_BLOCK_ID) return Promise.reject("adsun-missing");
+        // then = user watched till the end; catch = skipped, no ad or error
+        return window.Adsun.init({ blockId: CONFIG.ADSUN_BLOCK_ID }).show().then(() => true);
+      },
       monetag: () => {
         const fn = window["show_" + CONFIG.MONETAG_ZONE_ID];
         if (!CONFIG.MONETAG_ZONE_ID || typeof fn !== "function") return Promise.reject("monetag-missing");
