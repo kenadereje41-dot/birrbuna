@@ -10,7 +10,7 @@
 <!-- AdsGram SDK (rewarded ads). Remove if you only use link tasks. -->
 <!-- AdsGram removed (block not active) -->
 <script src="https://libtl.com/sdk.js" data-zone="12261255" data-sdk="show_12261255"></script>
-<script src="https://w.tads.me/widget.js"></script>
+<!-- TADS removed (app type not allowed by TADS) -->
 <style>
   :root{
     --bg:#071B17; --card:#111827; --line:#1f2a37; --input:#0b1220;
@@ -378,8 +378,8 @@ const CONFIG = {
   // AdsGram rewarded-ad block id (from partner.adsgram.ai). "" = no AdsGram tasks.
   ADSGRAM_BLOCK_ID: "",
   MONETAG_ZONE_ID: "12261255",
-  TADS_WIDGET_ID: 13302,            // TADS fullscreen widget
-  AD_ORDER: ["monetag","tads"], // tried in this order; the next one is the fallback
+  TADS_WIDGET_ID: 0,            // TADS fullscreen widget
+  AD_ORDER: ["monetag"], // tried in this order; the next one is the fallback
   INAPP_ADS: { frequency: 2, capping: 0.1, interval: 45, timeout: 10, everyPage: false }, // automatic Monetag In-App Interstitial (2 ads per 6 min, 45 s apart). Set null to turn off. // first network tried first; the other is the fallback
 
   // Every withdraw request is sent here (Make.com) and forwarded to the admin on Telegram.
